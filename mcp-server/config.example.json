@@ -1,0 +1,11 @@
+{
+  "repo_root": "/path/to/your/repository",
+  "worker_url": "http://192.0.2.10:8787",
+  "request_timeout_seconds": 300,
+  "num_ctx": 8192,
+  "max_candidate_files": 6,
+  "max_scan_files": 5000,
+  "local_model": null,
+  "local_ollama_url": "http://127.0.0.1:11434",
+  "local_num_ctx": 8192
+}

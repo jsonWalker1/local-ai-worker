@@ -1,0 +1,20 @@
+[Unit]
+Description=Local AI LAN worker (fronts Ollama for the Mac/Claude Code MCP client)
+After=network-online.target ollama.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ai-worker
+WorkingDirectory=/opt/local-ai-worker/worker
+ExecStart=/usr/bin/python3 /opt/local-ai-worker/worker/worker.py /opt/local-ai-worker/worker/config.json
+Restart=on-failure
+RestartSec=5
+# Defense in depth: worker.py never touches the filesystem beyond its own
+# config, so it doesn't need write access anywhere.
+ProtectSystem=strict
+ProtectHome=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

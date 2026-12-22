@@ -1,0 +1,11 @@
+{
+  "bind_host": "192.0.2.10",
+  "bind_port": 8787,
+  "ollama_url": "http://127.0.0.1:11434",
+  "model": "qwen2.5-coder:14b",
+  "allowed_clients": ["192.0.2.20/32"],
+  "request_timeout_seconds": 300,
+  "max_prompt_chars": 400000,
+  "num_ctx": 8192,
+  "log_file": null
+}
